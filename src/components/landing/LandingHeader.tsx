@@ -104,10 +104,10 @@ export default function LandingHeader() {
             </Link>
 
             <button 
-              onClick={() => scrollToSection('depoimentos')}
+              onClick={() => scrollToSection('lancamento')}
               className="text-[hsl(var(--slate-gray))] hover:text-[hsl(var(--flowdent-blue))] transition"
             >
-              Depoimentos
+              Lançamento
             </button>
 
             <button 
@@ -215,10 +215,10 @@ export default function LandingHeader() {
                 </Link>
                 
                 <button 
-                  onClick={() => scrollToSection('depoimentos')}
+                  onClick={() => scrollToSection('lancamento')}
                   className="text-[hsl(var(--slate-gray))] hover:text-[hsl(var(--flowdent-blue))] transition text-left"
                 >
-                  Depoimentos
+                  Lançamento
                 </button>
                 <button 
                   onClick={() => scrollToSection('contato')}

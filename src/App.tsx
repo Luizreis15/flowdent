@@ -9,6 +9,7 @@ import { AuthProvider } from "./contexts/AuthContext";
 import DomainRouter from "./components/DomainRouter";
 import { isAppDomain } from "./config/domains";
 import ErrorBoundary from "./components/ErrorBoundary";
+import RastreamentoFunil from "./components/RastreamentoFunil";
 
 function AppContent() {
   // Only wrap with AuthProvider on app domain (dashboard routes need it)
@@ -42,6 +43,7 @@ function App() {
           <Toaster />
           <Sonner />
           <BrowserRouter>
+            <RastreamentoFunil />
             <AppContent />
           </BrowserRouter>
         </TooltipProvider>
