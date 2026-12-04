@@ -1,8 +1,7 @@
 import LandingHeader from '@/components/landing/LandingHeader';
 import HeroSection from '@/components/landing/HeroSection';
 import FeatureSection from '@/components/landing/FeatureSection';
-import StatsSection from '@/components/landing/StatsSection';
-import TestimonialsSection from '@/components/landing/TestimonialsSection';
+import LaunchOfferSection from '@/components/landing/LaunchOfferSection';
 import DiferenciaisSection from '@/components/landing/DiferenciaisSection';
 import CTASection from '@/components/landing/CTASection';
 import LandingFooter from '@/components/landing/LandingFooter';
@@ -18,13 +17,14 @@ export default function Landing() {
       <LandingHeader />
       <main>
         <HeroSection />
+        <LaunchOfferSection />
         
         {/* Agenda Inteligente */}
         <FeatureSection
           id="agenda"
           badge="AGENDA INTELIGENTE"
           title="Nunca Mais Perca uma Consulta"
-          description="Agende, reagende e gerencie consultas em segundos. Confirme automaticamente via WhatsApp e reduza faltas em até 80%."
+          description="Agende, reagende e gerencie consultas em segundos. Confirme automaticamente via WhatsApp e reduza faltas com lembretes automáticos."
           benefits={[
             "Confirmação automática via WhatsApp",
             "Visualização de sala de espera em tempo real",
@@ -91,8 +91,6 @@ export default function Landing() {
           imagePosition="left"
         />
 
-        <StatsSection />
-        <TestimonialsSection />
         <DiferenciaisSection />
         <CTASection />
       </main>

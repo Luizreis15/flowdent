@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { ArrowRight, Play } from 'lucide-react';
 import heroImage from '@/assets/flowdent-hero.jpg';
+import { OFERTA_LANCAMENTO } from '@/config/ofertaLancamento';
 
 export default function HeroSection() {
   return (
@@ -67,10 +68,13 @@ export default function HeroSection() {
               <Button 
                 size="lg"
                 variant="outline"
+                asChild
                 className="border-2 border-[hsl(var(--flow-turquoise))] text-[hsl(var(--flow-turquoise))] hover:bg-[hsl(var(--flow-turquoise))] hover:text-white transition-all duration-300 text-lg px-8 py-6"
               >
-                <Play className="mr-2 h-5 w-5" />
-                Agendar Demonstração
+                <a href="https://wa.me/5511915519060?text=Ol%C3%A1!%20Quero%20uma%20demonstra%C3%A7%C3%A3o%20do%20Flowdent." target="_blank" rel="noopener noreferrer">
+                  <Play className="mr-2 h-5 w-5" />
+                  Agendar Demonstração
+                </a>
               </Button>
             </motion.div>
 
@@ -84,30 +88,18 @@ export default function HeroSection() {
               Sem contrato de fidelidade. Cancele quando quiser. 💙
             </motion.p>
 
-            {/* Social Proof */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 }}
-              className="flex items-center gap-4 pt-4"
-            >
-              <div className="flex -space-x-2">
-                {[1, 2, 3, 4].map((i) => (
-                  <div 
-                    key={i}
-                    className="w-10 h-10 rounded-full bg-gradient-to-br from-[hsl(var(--flow-turquoise))] to-[hsl(var(--health-mint))] border-2 border-white"
-                  />
-                ))}
-              </div>
-              <div>
-                <p className="text-sm font-semibold text-[hsl(var(--slate-gray))]">
-                  +500 clínicas confiam no Flowdent
-                </p>
-                <p className="text-xs text-[hsl(var(--silver-cloud))]">
-                  ⭐ 4.9/5 em satisfação
-                </p>
-              </div>
-            </motion.div>
+            {/* Oferta de lançamento */}
+            {OFERTA_LANCAMENTO.ativa && (
+              <motion.a
+                href="#lancamento"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.6 }}
+                className="inline-flex items-center gap-2 mt-2 rounded-full bg-[hsl(var(--flowdent-blue)/0.08)] px-4 py-2 text-sm font-semibold text-[hsl(var(--flowdent-blue))]"
+              >
+                Lançamento: {OFERTA_LANCAMENTO.descontoPct}% off nas {OFERTA_LANCAMENTO.mensalidades} primeiras mensalidades para as {OFERTA_LANCAMENTO.vagas} primeiras clínicas
+              </motion.a>
+            )}
           </motion.div>
 
           {/* Image Column */}
@@ -133,7 +125,7 @@ export default function HeroSection() {
                   📅 Agenda inteligente
                 </p>
                 <p className="text-xs text-[hsl(var(--silver-cloud))]">
-                  Reduz 60% do tempo de gestão
+                  Confirmação automática pelo WhatsApp
                 </p>
               </motion.div>
             </div>

@@ -27,8 +27,8 @@ export default function CTASection() {
 
           {/* Subheadline */}
           <p className="text-xl mb-8 opacity-90">
-            Junte-se a centenas de dentistas que já descobriram como é simples 
-            gerenciar uma clínica quando você tem as ferramentas certas.
+            Agenda, prontuário, financeiro e lembretes pelo WhatsApp num só lugar.
+            Teste grátis por 7 dias e veja a sua clínica funcionando no Flowdent.
           </p>
 
           {/* Benefits */}
@@ -88,7 +88,7 @@ export default function CTASection() {
             viewport={{ once: true }}
             className="mt-8 text-sm opacity-80"
           >
-            💙 Mais de 500 clínicas já confiaram no Flowdent para transformar sua gestão
+            Lançamento: as 100 primeiras clínicas pagam metade nas 3 primeiras mensalidades
           </motion.p>
         </motion.div>
       </div>

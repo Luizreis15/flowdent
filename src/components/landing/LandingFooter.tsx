@@ -17,25 +17,6 @@ export default function LandingFooter() {
               </p>
             </div>
 
-            {/* Badges */}
-            <div className="flex items-center gap-4">
-              <div className="bg-white px-4 py-2 rounded-lg shadow-sm border border-gray-200">
-                <p className="text-xs text-gray-500 mb-1">Verificado por</p>
-                <p className="text-sm font-semibold text-gray-700">ReclameAQUI</p>
-              </div>
-              <a 
-                href="#app-store" 
-                className="bg-black text-white px-4 py-2 rounded-lg text-xs font-medium hover:bg-gray-800 transition"
-              >
-                Baixe na App Store
-              </a>
-              <a 
-                href="#google-play" 
-                className="bg-black text-white px-4 py-2 rounded-lg text-xs font-medium hover:bg-gray-800 transition"
-              >
-                Baixe na Google Play
-              </a>
-            </div>
           </div>
         </div>
       </div>
@@ -68,7 +49,7 @@ export default function LandingFooter() {
             <ul className="space-y-2.5">
               <li><a href="#planos" className="text-sm text-gray-600 hover:text-[hsl(var(--flow-turquoise))] transition">Planos e preços</a></li>
               <li><a href="#contrato" className="text-sm text-gray-600 hover:text-[hsl(var(--flow-turquoise))] transition">Contrato Odontológico</a></li>
-              <li><a href="#depoimentos" className="text-sm text-gray-600 hover:text-[hsl(var(--flow-turquoise))] transition">Depoimentos</a></li>
+              <li><a href="/#lancamento" className="text-sm text-gray-600 hover:text-[hsl(var(--flow-turquoise))] transition">Oferta de lançamento</a></li>
               <li><a href="#clube" className="text-sm text-gray-600 hover:text-[hsl(var(--flow-turquoise))] transition">Flowdent Clube</a></li>
             </ul>
           </div>
