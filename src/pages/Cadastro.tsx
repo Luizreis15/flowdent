@@ -8,7 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useToast } from "@/hooks/use-toast";
 import { Loader2 } from "lucide-react";
 import { z } from "zod";
-import TestimonialCarousel from "@/components/auth/TestimonialCarousel";
+import CadastroOfertaPainel from "@/components/auth/CadastroOfertaPainel";
 import { Logo } from "@/components/brand/Logo";
 import { PASSWORD_HINT, PASSWORD_MIN_LENGTH, passwordSchema } from "@/lib/password";
 import { getFbc, getFbp, novoEventId, trackEvent } from "@/lib/metaPixel";
@@ -457,9 +457,9 @@ const Cadastro = () => {
         </div>
       </div>
 
-      {/* Right Side - Testimonials */}
+      {/* Lado direito - oferta e recursos */}
       <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-primary to-acento-600 relative overflow-hidden">
-        <TestimonialCarousel />
+        <CadastroOfertaPainel />
       </div>
     </div>
   );
