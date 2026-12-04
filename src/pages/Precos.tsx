@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
 import { Check, X, Calendar, FileText, DollarSign, MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -10,6 +9,14 @@ import { useToast } from "@/hooks/use-toast";
 import LandingHeader from "@/components/landing/LandingHeader";
 import LandingFooter from "@/components/landing/LandingFooter";
 import { OFERTA_LANCAMENTO, precoLancamento, economiaLancamento } from "@/config/ofertaLancamento";
+import { getAppUrl } from "@/config/domains";
+import { trackEvent } from "@/lib/metaPixel";
+import { comUtms } from "@/lib/utm";
+
+/** Link do cadastro (app) com as UTMs do último toque e, se houver, o plano escolhido. */
+const irParaCadastro = (plano?: string) => {
+  window.location.href = comUtms(getAppUrl("/cadastro"), plano ? { plano } : {});
+};
 
 const plans = [
   {
@@ -72,8 +79,11 @@ const comparisonFeatures = [
 
 export default function Precos() {
   const [loading, setLoading] = useState<string | null>(null);
-  const navigate = useNavigate();
   const { toast } = useToast();
+
+  useEffect(() => {
+    trackEvent("ViewContent", { content_name: "Preços", content_category: "planos" });
+  }, []);
 
   const handleCheckout = async (planId: string) => {
     setLoading(planId);
@@ -82,11 +92,8 @@ export default function Precos() {
       const { data: { session } } = await supabase.auth.getSession();
       
       if (!session) {
-        toast({
-          title: "Login necessário",
-          description: "Faça login para assinar um plano",
-        });
-        navigate("/auth");
+        // Sem sessão (o site não compartilha login com o app): vai para o cadastro com teste grátis.
+        irParaCadastro(planId);
         return;
       }
 
@@ -463,7 +470,7 @@ export default function Precos() {
               Teste grátis por 7 dias, sem compromisso. Se assinar durante o lançamento,
               as 3 primeiras mensalidades saem pela metade.
             </p>
-            <Button size="lg" className="text-lg h-14 px-8" onClick={() => navigate("/auth")}>
+            <Button size="lg" className="text-lg h-14 px-8" onClick={() => irParaCadastro()}>
               TESTAR GRÁTIS POR 7 DIAS
             </Button>
             <p className="text-sm text-muted-foreground mt-6">

@@ -30,6 +30,16 @@ VITE_SUPABASE_PUBLISHABLE_KEY=
 VITE_SUPABASE_PROJECT_ID=
 ```
 
+### Funil de vendas (opcionais — vazias = desligado)
+
+| Variável | Para que serve |
+| --- | --- |
+| `VITE_META_PIXEL_ID` | ID do Meta Pixel. Dispara `PageView` nas rotas do site e no `/cadastro` do app, `ViewContent` em `/precos`, `Contact` nos cliques de WhatsApp do site e `Lead` (com `eventID`) quando o cadastro é concluído. Vazia: o script do Pixel nem é carregado. |
+| `VITE_LEAD_ENDPOINT` | URL que recebe o lead (POST JSON, fire-and-forget) após o cadastro: `produto`, `nome`, `whatsapp`, `email`, `empresa`, `cargo`, `campos_extras.plano`, `utm_*`, `pagina`, `fbp`, `fbc`, `consentimento_lgpd`, `event_id`. Vazia: nada é enviado. |
+| `VITE_FB_DOMAIN_VERIFICATION` | Código de verificação de domínio do Facebook. Quando definida, o build injeta `<meta name="facebook-domain-verification">` no `index.html`; vazia, a tag não é gerada. |
+
+UTMs (`utm_*`) e `fbclid` são guardados em `localStorage` (primeiro e último toque). Como site e app são subdomínios diferentes, os links do site para `app.flowdent.com.br/cadastro` levam as UTMs do último toque na query string. Variáveis `VITE_*` entram no build: depois de alterá-las na Vercel é preciso um novo deploy.
+
 ## Build
 
 ```sh

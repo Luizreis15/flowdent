@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, Link, useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -11,6 +11,9 @@ import { z } from "zod";
 import TestimonialCarousel from "@/components/auth/TestimonialCarousel";
 import { Logo } from "@/components/brand/Logo";
 import { PASSWORD_HINT, PASSWORD_MIN_LENGTH, passwordSchema } from "@/lib/password";
+import { getFbc, getFbp, novoEventId, trackEvent } from "@/lib/metaPixel";
+import { utmsUltimoToque } from "@/lib/utm";
+import { encaminharLead } from "@/lib/encaminharLead";
 
 const signupSchema = z.object({
   email: z.string().email("Email inválido").max(255, "Email deve ter menos de 255 caracteres"),
@@ -24,6 +27,7 @@ const signupSchema = z.object({
 
 const Cadastro = () => {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
   const [signupStep, setSignupStep] = useState(1);
@@ -194,6 +198,36 @@ const Cadastro = () => {
         description: error.message,
       });
       return;
+    }
+
+    // Funil: Lead no Pixel + envio para o endpoint de leads (mesmo event_id para deduplicação).
+    // Fire-and-forget: não interfere no cadastro nem no redirecionamento.
+    try {
+      const eventId = novoEventId();
+      const plano = searchParams.get("plano") ?? "";
+      trackEvent("Lead", { content_name: "Cadastro teste grátis", ...(plano ? { content_category: plano } : {}) }, eventId);
+      const utms = utmsUltimoToque();
+      encaminharLead({
+        produto: "flowdent",
+        nome: validation.data.fullName,
+        whatsapp: clinicPhone,
+        email: validation.data.email,
+        empresa: clinicName,
+        cargo: "",
+        campos_extras: { plano, funcao: userRole, como_conheceu: howDidYouKnow },
+        utm_source: utms.utm_source ?? "",
+        utm_medium: utms.utm_medium ?? "",
+        utm_campaign: utms.utm_campaign ?? "",
+        utm_content: utms.utm_content ?? "",
+        utm_term: utms.utm_term ?? "",
+        pagina: `${window.location.origin}${window.location.pathname}`,
+        fbp: getFbp(),
+        fbc: getFbc(utms.fbclid),
+        consentimento_lgpd: true,
+        event_id: eventId,
+      });
+    } catch (erroFunil) {
+      console.warn("Falha no rastreamento do cadastro:", erroFunil);
     }
 
     // Enviar email de boas-vindas para o dono da clínica
